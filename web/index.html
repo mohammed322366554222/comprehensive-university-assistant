@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="المساعد الجامعي الشامل: المواد الدراسية، صور السبورة، التسجيلات الصوتية، المواعيد، وحساب المعدل. يعمل دون اتصال.">
+  <meta name="theme-color" content="#5C8F83">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="المساعد الجامعي">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <title>المساعد الجامعي الشامل</title>
+  <style>
+    html, body { margin: 0; min-height: 100%; background: #F7F7F1; font-family: Arial, sans-serif; }
+    body { overscroll-behavior-y: contain; }
+    #loading { position: fixed; inset: 0; display: grid; place-content: center; gap: 14px; color: #456F67; text-align: center; background: #F7F7F1; z-index: 5; }
+    #loading .mark { margin: auto; width: 58px; height: 58px; display: grid; place-content: center; border-radius: 18px; color: white; background: #5C8F83; font-size: 28px; }
+    #loading p { margin: 0; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div id="loading"><div class="mark">✦</div><p>المساعد الجامعي الشامل</p><small>جارٍ تجهيز التطبيق…</small></div>
+  <script src="notifications.js"></script>
+  <script>
+    // The service worker is registered relative to the selected GitHub Pages path.
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        const swUrl = new URL('sw.js', document.baseURI);
+        navigator.serviceWorker.register(swUrl).catch((error) => console.warn('PWA service worker:', error));
+      });
+    }
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      const loading = document.getElementById('loading');
+      if (loading) loading.remove();
+    });
+  </script>
+</body>
+</html>
