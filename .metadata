@@ -1,0 +1,6 @@
+# This file tracks properties of this Flutter project.
+# It is used by Flutter tool to assess and migrate project state.
+version:
+  revision: ""
+  channel: "stable"
+project_type: app
