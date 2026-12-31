@@ -1,0 +1,53 @@
+name: بناء تطبيق أندرويد APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: '3.50.4'
+
+jobs:
+  build-apk:
+    name: بناء APK للإصدار
+    runs-on: ubuntu-latest
+    steps:
+      - name: تنزيل ملفات المشروع
+        uses: actions/checkout@v4
+
+      - name: إعداد Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: إعداد Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: إنشاء ملفات منصة Android عند الحاجة
+        run: flutter create --platforms=android .
+
+      - name: تنزيل الاعتماديات
+        run: flutter pub get
+
+      - name: فحص المشروع
+        run: flutter analyze --no-fatal-infos
+
+      - name: بناء APK
+        run: flutter build apk --release
+
+      - name: حفظ ملف APK كعنصر قابل للتنزيل
+        uses: actions/upload-artifact@v4
+        with:
+          name: comprehensive-university-assistant-android-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
